@@ -282,9 +282,13 @@ function candidateCrops(img){
   if(!seen.has(key)){seen.add(key);out.push({x:x*W,y:y*H,w:w*W,h:h*H});}
  };
  if(ratio<1.55){
+  // Keep board-only captures, but also search centered crops for portrait
+  // gameplay screenshots that include HUD, timer, and power-up controls.
   add(0,0,1,1);
   for(const x of [0,.02,.04])for(const y of [0,.02,.04])
    for(const w of [.92,.96,1])for(const h of [.92,.96,1])add(x,y,w,h);
+  for(const x of [.06,.08,.10])for(const w of [.82,.86])
+   for(const y of [.18,.22,.26])for(const h of [.66,.70,.74])add(x,y,w,h);
   return out;
  }
  for(const x of [0,.03,.06])for(const w of [.88,.94,1])
